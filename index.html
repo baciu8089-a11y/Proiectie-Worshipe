@@ -1507,7 +1507,9 @@ if(ROLE!=='op')companion();else operator();
 
 /* ====================== PROIECTOR / SCENĂ / TELEFON ====================== */
 function companion(){
- const db=Q.get('db'),room=Q.get('room');
+ let db=Q.get('db'),room=Q.get('room');
+ if(!db||!room){try{const c=JSON.parse(localStorage.getItem('worship_conn')||'{}');db=db||c.db;room=room||c.room}catch(e){}}
+ if(db&&room)try{localStorage.setItem('worship_conn',JSON.stringify({db,room}))}catch(e){}
  let st=null,local={tr:0,capo:0,follow:true,idx:0};
  try{st=JSON.parse(localStorage.getItem('worship_live'))}catch(e){}
  $('app').hidden=true;const root=document.body.appendChild(document.createElement('div'));
