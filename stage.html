@@ -1448,7 +1448,7 @@ module.exports = QRCode;
 return M.index})();
 const QRErrorCorrectLevel={L:1,M:0,Q:3,H:2};
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const Q=new URLSearchParams(location.search), ROLE=Q.get('screen')==='2'?'screen':Q.get('stage')?'stage':Q.get('remote')?'remote':'op';
+const Q=new URLSearchParams(location.search), ROLE=/stage\.html$/.test(location.pathname)?'stage':Q.get('screen')==='2'?'screen':Q.get('stage')?'stage':Q.get('remote')?'remote':'op';
 const CATS=['Închinare','Laudă','Cină','Colinde','Paște','Botez'];
 const BGS=['Lumină Albastră / Teal','Stele Căzătoare','Aură Cosmică','Pădure în Zori','Gradient Cyan-Bleu','Ecran Negru'];
 const n=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
